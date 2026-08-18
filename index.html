@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#173b2a"><link rel="manifest" href="manifest.json">
+<title>Ribeira Agro Drone • V2</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app-shell">
+<aside class="sidebar" id="sidebar">
+  <div class="brand"><div class="brand-mark">RD</div><div><strong>Ribeira Agro Drone</strong><span>V2 • Gestão inteligente</span></div></div>
+  <nav>
+    <button class="nav-item active" data-view="dashboard">⌂ <span>Dashboard</span></button>
+    <button class="nav-item" data-view="propriedade">▣ <span>Propriedade</span></button>
+    <button class="nav-item" data-view="talhoes">▦ <span>Talhões</span></button>
+    <button class="nav-item" data-view="mapa">⌖ <span>Mapa & GPS</span></button>
+    <button class="nav-item" data-view="drones">◈ <span>Painel Drone</span></button>
+    <button class="nav-item" data-view="maquinas">⚙ <span>Máquinas</span></button>
+    <button class="nav-item" data-view="estoque">▤ <span>Estoque</span></button>
+    <button class="nav-item" data-view="calendario">▣ <span>Operações</span></button>
+    <button class="nav-item" data-view="clima">☁ <span>Clima</span></button>
+    <button class="nav-item" data-view="produtividade">↗ <span>Produtividade</span></button>
+    <button class="nav-item" data-view="financeiro">R$ <span>Financeiro</span></button>
+    <button class="nav-item" data-view="ambiental">♻ <span>Ambiental</span></button>
+  </nav>
+  <div class="sidebar-bottom"><div><span class="dot"></span> Sistema operacional</div><small>Protótipo TCC • Vale do Ribeira</small></div>
+</aside>
+
+<main class="main">
+<header class="topbar"><button class="mobile-menu" id="mobileMenu">☰</button>
+<div><div class="eyebrow">PLATAFORMA AGRODIGITAL</div><h1 id="pageTitle">Visão geral</h1></div>
+<div class="top-actions"><div class="farm-selector">Fazenda Modelo • Jacupiranga/SP ▾</div><button class="icon-btn" id="themeBtn">◐</button><button class="avatar" id="userBtn">EC</button></div>
+</header>
+
+<section id="view-dashboard" class="view active">
+<div class="hero"><div><span class="pill">● Operação monitorada</span><h2>Uma central digital para toda a propriedade.</h2><p>Do GPS ao drone, do estoque ao financeiro: transforme dados do campo em decisões.</p></div><div class="hero-actions"><button class="btn primary" data-view="talhoes">+ Novo talhão</button><button class="btn ghost" data-view="drones">Painel do drone</button></div></div>
+<div class="kpi-grid"><article class="kpi"><span>Área total</span><strong>86,4 ha</strong><small>8 talhões cadastrados</small></article><article class="kpi"><span>Produtiva</span><strong>68,9 ha</strong><small>79,7% da fazenda</small></article><article class="kpi"><span>Preservada</span><strong>17,5 ha</strong><small class="good">20,3%</small></article><article class="kpi"><span>Receita</span><strong>R$ 418 mil</strong><small>Safra 2026</small></article><article class="kpi"><span>Resultado</span><strong>R$ 124 mil</strong><small class="good">Margem 29,7%</small></article><article class="kpi"><span>Saúde vegetal</span><strong>87/100</strong><small class="good">NDVI favorável</small></article></div>
+<div class="grid-2"><article class="card"><div class="card-head"><div><h3>Mapa operacional</h3><span>Talhões + reserva + sensores</span></div><button class="text-btn" data-view="mapa">Abrir →</button></div><div id="dashMap" class="mini-map"></div></article>
+<article class="card"><div class="card-head"><div><h3>Central de alertas</h3><span>Prioridades do dia</span></div></div>
+<div class="alert-row"><span class="status red"></span><div><strong>Café T-07</strong><small>Umidade do solo acima do limite</small></div><b>Alta</b></div>
+<div class="alert-row"><span class="status amber"></span><div><strong>Banana T-03</strong><small>NDVI caiu 8% na última leitura</small></div><b>Média</b></div>
+<div class="alert-row"><span class="status green"></span><div><strong>Drone D-01</strong><small>Pronto para missão</small></div><b>OK</b></div>
+<div class="alert-row"><span class="status amber"></span><div><strong>Estoque</strong><small>Fertilizante 20-05-20 abaixo do mínimo</small></div><b>Repor</b></div></article></div>
+<div class="grid-3"><article class="card"><h3>Próximas operações</h3><div class="timeline"><div><b>19/08</b><span>Mapeamento NDVI • Banana T-03</span></div><div><b>20/08</b><span>Adubação • Pupunha T-05</span></div><div><b>22/08</b><span>Colheita • Banana T-01</span></div></div></article>
+<article class="card"><h3>Drone D-01</h3><div class="drone-status"><strong>78%</strong><span>Bateria</span></div><div class="progress"><i style="width:78%"></i></div><div class="muted-line"><span>Próxima missão</span><strong>T-03 • 08:30</strong></div><div class="muted-line"><span>Área pendente</span><strong>12,4 ha</strong></div></article>
+<article class="card"><h3>Clima agora</h3><div class="weather"><span class="weather-icon">☁️</span><div><strong>24°C</strong><small>82% umidade • vento 7 km/h</small></div></div><div class="muted-line"><span>Voo</span><strong class="good">Favorável</strong></div><div class="muted-line"><span>Chuva prevista</span><strong>6 mm</strong></div></article></div>
+</section>
+
+<section id="view-propriedade" class="view">
+<div class="section-head"><div><h2>Minha propriedade</h2><p>Cadastro central da fazenda e informações administrativas.</p></div><button class="btn primary" id="editFarm">Editar propriedade</button></div>
+<div class="profile-grid"><article class="card farm-profile"><div class="farm-cover"></div><div class="farm-logo">FM</div><h3>Fazenda Modelo Vale do Ribeira</h3><p>Jacupiranga • São Paulo • Brasil</p><div class="info-grid"><div><span>Área total</span><b>86,4 ha</b></div><div><span>Cadastro</span><b>RD-2026-001</b></div><div><span>Perfil</span><b>Produtor rural</b></div><div><span>Atualização</span><b>18/08/2026</b></div></div></article>
+<article class="card"><h3>Uso da terra</h3><div class="land-row"><span>Banana</span><b>32,6 ha</b><i style="width:38%"></i></div><div class="land-row"><span>Café</span><b>18,2 ha</b><i style="width:21%"></i></div><div class="land-row"><span>Pupunha</span><b>18,6 ha</b><i style="width:22%"></i></div><div class="land-row"><span>Soja experimental</span><b>6,7 ha</b><i style="width:8%"></i></div><div class="land-row"><span>Preservação</span><b>17,5 ha</b><i style="width:20%"></i></div></article></div>
+<div class="card"><h3>Dados de localização</h3><div class="data-grid"><div><span>Latitude</span><b>-24.7075</b></div><div><span>Longitude</span><b>-48.0035</b></div><div><span>Bioma</span><b>Mata Atlântica</b></div><div><span>Região</span><b>Vale do Ribeira</b></div></div></div>
+</section>
+
+<section id="view-talhoes" class="view"><div class="section-head"><div><h2>Talhões</h2><p>Cadastre e acompanhe cada área produtiva.</p></div><button class="btn primary" id="newPlot">+ Adicionar talhão</button></div>
+<div class="toolbar"><input id="plotSearch" placeholder="Pesquisar talhão ou cultura..."><select id="cropFilter"><option value="">Todas</option><option>Banana</option><option>Café</option><option>Pupunha</option><option>Soja</option></select></div>
+<div class="table-wrap card"><table><thead><tr><th>Talhão</th><th>Cultura</th><th>Área</th><th>NDVI</th><th>Produtividade</th><th>Custo/ha</th><th>Status</th></tr></thead><tbody id="plotsTable"></tbody></table></div></section>
+
+<section id="view-mapa" class="view"><div class="section-head"><div><h2>Mapa & GPS</h2><p>Desenhe novos talhões diretamente no mapa e use a localização do celular.</p></div><div class="hero-actions"><button class="btn primary" id="drawMode">✚ Desenhar talhão</button><button class="btn ghost darkbtn" id="gpsBtn">◎ Usar meu GPS</button></div></div>
+<div class="map-layout"><div class="card map-large"><div id="mainMap"></div></div><aside class="card layer-panel"><h3>Ferramentas</h3><label><input type="checkbox" checked data-layer="plots"> Talhões</label><label><input type="checkbox" checked data-layer="reserve"> Área preservada</label><label><input type="checkbox" checked data-layer="sensors"> Sensores</label><label><input type="checkbox" checked data-layer="route"> Rota do drone</label><hr><h4>Modo desenho</h4><p>Clique no mapa para criar os vértices. Use “Finalizar” quando terminar.</p><div id="drawCoords" class="gps-box"><small>GPS do dispositivo</small><strong id="gpsValue">Aguardando...</strong><span id="gpsAccuracy">Precisão: —</span></div><button class="btn primary full" id="finishDraw">Finalizar talhão</button></aside></div></section>
+
+<section id="view-drones" class="view"><div class="section-head"><div><h2>Painel específico do Drone</h2><p>Centro de comando das missões de mapeamento e aplicação.</p></div><button class="btn primary" id="newMission">+ Planejar missão</button></div>
+<div class="drone-console"><article class="drone-main card"><div class="drone-top"><div><span class="pill greenpill">● CONECTADO</span><h3>DJI AGRAS • D-01</h3><p>Unidade de demonstração • operação segura</p></div><div class="battery">78%<small>Bateria</small></div></div><div class="flight-grid"><div><span>Altitude</span><b>38 m</b></div><div><span>Velocidade</span><b>4,8 m/s</b></div><div><span>Área coberta</span><b>12,6 ha</b></div><div><span>Tempo voo</span><b>26 min</b></div></div><div class="mission-progress"><div><span>Missão #038 • NDVI T-03</span><b>64%</b></div><div class="progress"><i style="width:64%"></i></div></div><div class="drone-actions"><button class="btn primary" onclick="toast('Comando demonstrativo enviado.')">▶ Iniciar</button><button class="btn warning" onclick="toast('Retorno automático demonstrativo ativado.')">↩ RTH</button><button class="btn danger" onclick="toast('Parada de emergência simulada.')">■ Emergência</button></div></article>
+<article class="card"><h3>Telemetria</h3><div class="telemetry"><div><span>Sinal</span><b>98%</b></div><div><span>GPS</span><b>18 sat.</b></div><div><span>Vento</span><b>7 km/h</b></div><div><span>Temperatura</span><b>25°C</b></div><div><span>Reservatório</span><b>82%</b></div></div></article></div>
+<div class="grid-2"><article class="card"><h3>Missões recentes</h3><div id="missions"></div></article><article class="card"><h3>Planejamento inteligente</h3><div class="recommend"><b>✓ Janela de voo recomendada</b><p>08:20–10:40 • vento baixo • sem chuva significativa.</p></div><div class="recommend"><b>✓ Prioridade</b><p>Mapear Banana T-03 antes da próxima operação.</p></div><div class="recommend"><b>✓ Economia potencial</b><p>Aplicação localizada pode reduzir área tratada em 23%.</p></div></article></div></section>
+
+<section id="view-maquinas" class="view"><div class="section-head"><div><h2>Máquinas e equipamentos</h2><p>Controle de patrimônio, horas, manutenção e disponibilidade.</p></div><button class="btn primary" id="newMachine">+ Cadastrar máquina</button></div><div class="machine-grid" id="machines"></div></section>
+
+<section id="view-estoque" class="view"><div class="section-head"><div><h2>Estoque de insumos</h2><p>Entradas, saídas e alertas de estoque mínimo.</p></div><button class="btn primary" id="newStock">+ Lançar movimentação</button></div><div class="kpi-grid four"><article class="kpi"><span>Itens cadastrados</span><strong>38</strong><small>insumos e materiais</small></article><article class="kpi"><span>Valor em estoque</span><strong>R$ 74.280</strong><small>estimativa</small></article><article class="kpi"><span>Itens críticos</span><strong>4</strong><small class="down">reposição necessária</small></article><article class="kpi"><span>Última entrada</span><strong>16/08</strong><small>NF demonstrativa</small></article></div>
+<div class="table-wrap card"><table><thead><tr><th>Produto</th><th>Categoria</th><th>Saldo</th><th>Mínimo</th><th>Unidade</th><th>Status</th></tr></thead><tbody id="stockTable"></tbody></table></div></section>
+
+<section id="view-calendario" class="view"><div class="section-head"><div><h2>Calendário de operações</h2><p>Planeje atividades por cultura, talhão e equipe.</p></div><button class="btn primary" id="newOperation">+ Nova operação</button></div><div class="calendar-head"><button class="btn ghost darkbtn">‹</button><h3>Agosto 2026</h3><button class="btn ghost darkbtn">›</button></div><div class="calendar" id="calendar"></div><div class="card agenda"><h3>Agenda operacional</h3><div id="agenda"></div></div></section>
+
+<section id="view-clima" class="view"><div class="section-head"><div><h2>Clima e condições de operação</h2><p>Painel demonstrativo para apoiar decisões de campo e voo.</p></div><button class="btn primary" onclick="toast('Dados climáticos atualizados.')">↻ Atualizar</button></div>
+<div class="weather-hero card"><div class="weather-big"><span>☁️</span><div><strong>24°C</strong><small>Jacupiranga • condição atual</small></div></div><div class="weather-grid"><div><span>Umidade</span><b>82%</b></div><div><span>Vento</span><b>7 km/h</b></div><div><span>Chuva</span><b>6 mm</b></div><div><span>Pressão</span><b>1014 hPa</b></div></div></div>
+<div class="forecast" id="forecast"></div></section>
+
+<section id="view-produtividade" class="view"><div class="section-head"><div><h2>Produtividade por talhão</h2><p>Compare desempenho, custo e resultado das áreas.</p></div></div><div class="table-wrap card"><table><thead><tr><th>Talhão</th><th>Cultura</th><th>Área</th><th>Produção</th><th>Prod./ha</th><th>Receita</th><th>Resultado</th></tr></thead><tbody id="productivity"></tbody></table></div><div class="card chart-card"><h3>Ranking de produtividade</h3><canvas id="prodChart"></canvas></div></section>
+
+<section id="view-financeiro" class="view"><div class="section-head"><div><h2>Financeiro</h2><p>Receita, custos, margem e fluxo de caixa.</p></div><button class="btn primary" onclick="toast('Lançamento financeiro criado.')">+ Lançamento</button></div><div class="kpi-grid four"><article class="kpi"><span>Receita bruta</span><strong>R$ 418.200</strong><small>Safra 2026</small></article><article class="kpi"><span>Custos</span><strong>R$ 294.100</strong><small>70,3%</small></article><article class="kpi"><span>Resultado</span><strong>R$ 124.100</strong><small class="good">29,7%</small></article><article class="kpi"><span>Custo/ha</span><strong>R$ 4.286</strong><small>área produtiva</small></article></div><div class="grid-2"><article class="card"><h3>Fluxo de caixa</h3><canvas id="cashChart"></canvas></article><article class="card"><h3>Custos por categoria</h3><canvas id="costChart"></canvas></article></div></section>
+
+<section id="view-ambiental" class="view"><div class="section-head"><div><h2>Gestão ambiental</h2><p>Preservação, água, solo, emissões e rastreabilidade.</p></div></div><div class="kpi-grid four"><article class="kpi"><span>Preservada</span><strong>17,5 ha</strong><small class="good">20,3%</small></article><article class="kpi"><span>Eficiência hídrica</span><strong>91%</strong><small>meta ≥ 85%</small></article><article class="kpi"><span>Solo protegido</span><strong>78%</strong><small>cobertura vegetal</small></article><article class="kpi"><span>Rastreabilidade</span><strong>96%</strong><small class="good">excelente</small></article></div><div class="grid-2"><article class="card"><h3>Indicadores</h3><div class="environment"><div><span>Preservação</span><b>20,3%</b><div class="bar"><i style="width:81%"></i></div></div><div><span>Água</span><b>91%</b><div class="bar"><i style="width:91%"></i></div></div><div><span>Solo</span><b>78%</b><div class="bar"><i style="width:78%"></i></div></div></div></article><article class="card"><h3>Checklist</h3><div id="checklist"></div></article></div></section>
+
+</main></div>
+<div class="modal" id="modal"><div class="modal-box"><button class="close" id="closeModal">×</button><div id="modalContent"></div></div></div><div class="toast" id="toast"></div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script><script src="app.js"></script>
+</body></html>

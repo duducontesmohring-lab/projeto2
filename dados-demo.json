@@ -1,0 +1,17 @@
+{
+  "propriedade": {
+    "nome": "Fazenda Modelo Vale do Ribeira",
+    "municipio": "Jacupiranga",
+    "uf": "SP",
+    "area_total_ha": 86.4,
+    "area_produtiva_ha": 68.9,
+    "area_preservada_ha": 17.5
+  },
+  "culturas": [
+    "Banana",
+    "Café",
+    "Pupunha",
+    "Soja experimental"
+  ],
+  "observacao": "Todos os valores são demonstrativos para apresentação acadêmica."
+}
